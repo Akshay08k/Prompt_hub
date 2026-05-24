@@ -8,7 +8,9 @@ import {
 } from '../data/mvpData';
 
 const createTemplateFromForm = (form, existing) => {
-  const placeholders = [...new Set((form.content.match(/\{([a-zA-Z0-9_]+)\}/g) ?? []).map((x) => x.slice(1, -1)))];
+  const placeholders = [
+    ...new Set((form.content.match(/\{([a-zA-Z0-9_]+)\}/g) ?? []).map((placeholderMatch) => placeholderMatch.slice(1, -1)))
+  ];
 
   const previousSchemaByName = Object.fromEntries((existing?.variableSchema ?? []).map((v) => [v.name, v]));
 
